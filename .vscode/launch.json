@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Raven Cards in Chrome",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://localhost:5173/Raven-Cards/",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}

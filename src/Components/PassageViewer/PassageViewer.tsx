@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import { requestTranslation } from "../../api";
 import {
   Box,
   Button,
@@ -79,7 +79,7 @@ const PassageViewer = ({
 
   const storedWords = localStorage.getItem("seenWords");
   const [seenWords, setSeenWords] = useState(
-    storedWords ? JSON.parse(storedWords) : {}
+    storedWords ? JSON.parse(storedWords) : {},
   );
 
   const sentenceArr = passage
@@ -113,11 +113,10 @@ const PassageViewer = ({
     }));
 
     try {
-      const response = await axios.post<{
-        translation: string;
-      }>(
-        "https://australia-southeast1-ko-en-cards.cloudfunctions.net/Ko-En-Cards",
-        { source: sourceLang, target: langs[0], text: word }
+      const response = await requestTranslation<{ translation: string }>(
+        sourceLang,
+        langs[0],
+        word,
       );
 
       setPairlist((prevPairlist) => ({
@@ -230,8 +229,8 @@ const PassageViewer = ({
                       color: cardListObj[word.toLowerCase()]
                         ? "yellow"
                         : seenWords[word.toLowerCase()]
-                        ? "#90caf9"
-                        : "",
+                          ? "#90caf9"
+                          : "",
                     }}
                     onClick={() => handleTranslate(word.toLowerCase())}
                   >
@@ -240,7 +239,7 @@ const PassageViewer = ({
                 </Tooltip>
               ) : (
                 <span key={index}>{word}</span>
-              )
+              ),
             )}
         </Box>
         <Button variant="contained" onClick={() => setView((p) => !p)}>

@@ -1,0 +1,13 @@
+{
+  "name": "google-translate-function",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@google-cloud/functions-framework": "^5.0.5",
+    "@google-cloud/translate": "^10.4.2"
+  }
+}

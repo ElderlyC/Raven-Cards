@@ -4,6 +4,30 @@
 
 https://elderlyc.github.io/Raven-Cards/
 
+## Local development
+
+Use Node.js 22.12 or newer. Install dependencies, then start the Vite development server:
+
+```sh
+npm install
+npm start
+```
+
+For local definition lookup and image search, run the API proxy in a second
+terminal:
+
+```sh
+npm run server
+```
+
+Translation uses the Google Cloud function. The definition and image requests
+use the local proxy at `http://localhost:3002`, which forwards them to the
+existing Cloud Function. Firebase deck import/export continues to use Firebase.
+The Google Cloud function source is kept in `functions/google-translate`.
+
+Run the app tests with `npm test` and create a production build with `npm run build`.
+The GitHub Pages deployment command is `npm run deploy`.
+
 ## Introduction
 
 Welcome to my Translation and Flashcard Application! This versatile tool is designed to streamline your language learning journey, offering both translation capabilities and a robust flashcard system to enhance your vocabulary retention.

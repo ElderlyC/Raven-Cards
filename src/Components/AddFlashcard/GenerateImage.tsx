@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@mui/material";
-import axios from "axios";
+import { searchImages } from "../../api";
 import { pageContent } from "./GenerateImageText";
 import SearchIcon from "@mui/icons-material/Search";
 
@@ -22,11 +22,8 @@ const GenerateImage = ({ displayLang, word, onItemList }: GenImageProps) => {
       setLoading(true);
       const response: {
         data: { title: string; link: string; thumbnail: string }[];
-      } = await axios.get(
-        "https://australia-southeast1-ko-en-cards.cloudfunctions.net/Ko-En-Cards",
-        {
-          params: { word: word },
-        }
+      } = await searchImages<{ title: string; link: string; thumbnail: string }[]>(
+        word,
       );
       if (response.data.length === 0) {
         alert("Couldn't find any images.");

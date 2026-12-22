@@ -6,7 +6,7 @@ import SwapHoriz from "@mui/icons-material/SwapHoriz";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { enReg, koReg, jaReg } from "../../utilities";
 import { pageContent } from "./TranslationText";
-import axios from "axios";
+import { requestTranslation } from "../../api";
 import classes from "./TranslationForm.module.css";
 
 type TranslationFormTypes = {
@@ -55,11 +55,10 @@ const TranslationForm: React.FC<TranslationFormTypes> = ({
     else {
       setLoading(true);
       try {
-        const response = await axios.post<{
-          translation: string;
-        }>(
-          "https://australia-southeast1-ko-en-cards.cloudfunctions.net/Ko-En-Cards",
-          { source: langs[0], target: langs[1], text: text }
+        const response = await requestTranslation<{ translation: string }>(
+          langs[0],
+          langs[1],
+          text,
         );
         onTranslation({ source: text, target: response.data.translation });
       } catch (error) {

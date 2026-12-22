@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Paper, Grid, Button, Typography, Box } from "@mui/material";
+import { Paper, Button, Typography, Box } from "@mui/material";
+import Grid from "@mui/material/GridLegacy";
 import { WordPair } from "../../types";
 import classes from "./Wordlist.module.css";
 import { pageContent } from "./WordlistText";
@@ -31,7 +32,7 @@ const Wordlist: React.FC<WordListProps> = ({
   };
 
   useEffect(() => {
-    scrollbarRef?.current?.scrollTo(0, scrollPosition);
+    if (scrollbarRef.current) scrollbarRef.current.scrollTop = scrollPosition;
   }, [wordlist, scrollPosition]);
 
   return (

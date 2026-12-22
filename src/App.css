@@ -22,6 +22,8 @@
   justify-content: center;
   font-size: calc(10px + 2vmin);
   color: white;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .App-link {
@@ -43,12 +45,14 @@ iframe#webpack-dev-server-client-overlay {
   display: flex;
   width: 100%;
   justify-content: center;
+  align-items: flex-start;
 }
 
 .home .wordlist-container {
   margin: 20px;
   flex: 1;
   max-width: 600px;
+  min-width: 0;
 }
 .wordlist-container button {
   height: 42.25px;
@@ -77,6 +81,7 @@ iframe#webpack-dev-server-client-overlay {
 @media (max-width: 740px) {
   .home {
     flex-direction: column;
+    align-items: stretch;
   }
   .imageContainer {
     width: 90vw;

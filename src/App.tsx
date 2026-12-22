@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import { defineWord } from "./api";
 import "./App.css";
 import TranslationForm from "./Components/Translation/TranslationForm";
 import Wordlist from "./Components/Wordlist/Wordlist";
@@ -40,7 +40,7 @@ function App() {
   const smallScreen = useMediaQuery("(max-width:740px)");
   const wordlistString = localStorage.getItem("wordlist");
   const [wordList, setWordlist] = useState<WordPair[]>(
-    wordlistString ? JSON.parse(wordlistString) : []
+    wordlistString ? JSON.parse(wordlistString) : [],
   );
   const [cardPair, setPair] = useState<WordPair>({ source: "", target: "" });
   const [meaning, setMeaning] = useState("");
@@ -67,7 +67,7 @@ function App() {
 
   const handleRemovePair = (source: string) => {
     setWordlist((wordlist) =>
-      wordlist.filter((element) => element.source !== source)
+      wordlist.filter((element) => element.source !== source),
     );
   };
 
@@ -75,7 +75,7 @@ function App() {
     const sourceArray = wordPair.source
       .split("\n")
       .filter(
-        (word) => word !== "" && !wordList.some((pair) => pair.source === word)
+        (word) => word !== "" && !wordList.some((pair) => pair.source === word),
       );
     const targetArray = wordPair.target.split("\n"); // only ^ source is checked for dupes
     const newWordsTuples = sourceArray.map((element, index) => [
@@ -97,17 +97,12 @@ function App() {
     const updatedToLang = koReg.test(searchWord) ? "en" : "ko";
     const isJapanese = jaReg.test(searchWord);
     try {
-      const response = await axios.get<{
+      const response = await defineWord<{
         meaning: string;
         examples: { text: string; translatedText: string }[];
         object: any;
         hanjaEntry: string;
-      }>(
-        "https://australia-southeast1-ko-en-cards.cloudfunctions.net/Ko-En-Cards",
-        {
-          params: { word: searchWord, to: updatedToLang },
-        }
-      );
+      }>(searchWord, updatedToLang);
       //console.log(response);
       if (isJapanese) {
         const firstItem = response.data.object.items[0];
@@ -126,7 +121,7 @@ function App() {
           setHanja(
             /[一-龯]/.test(firstItem?.entry)
               ? `${firstItem?.subEntry} ${firstItem?.entry}`
-              : `${firstItem?.entry} ${firstItem?.subEntry}` || ""
+              : `${firstItem?.entry} ${firstItem?.subEntry}` || "",
           );
       } else {
         const objEg = response.data.object.examples;
@@ -164,10 +159,10 @@ function App() {
     if (wordList.length === 1) goHome();
     else {
       const cardIndex = wordList.findIndex(
-        (pair) => pair.source === cardPair.source
+        (pair) => pair.source === cardPair.source,
       );
       const newWordList = wordList.filter(
-        (pair) => pair.source !== cardPair.source
+        (pair) => pair.source !== cardPair.source,
       );
       setWordlist(newWordList);
       handleAddCard(newWordList[cardIndex] || newWordList[0]);
@@ -195,7 +190,7 @@ function App() {
   useEffect(() => {
     const now = new Date();
     setReviewCards(
-      initialDeck.filter((card: Card) => new Date(card.nextReview) < now)
+      initialDeck.filter((card: Card) => new Date(card.nextReview) < now),
     );
   }, [initialDeck, reviewCards.length]);
 
