@@ -26,7 +26,9 @@ existing Cloud Function. Firebase deck import/export continues to use Firebase.
 The Google Cloud function source is kept in `functions/google-translate`.
 
 Run the app tests with `npm test` and create a production build with `npm run build`.
-The GitHub Pages deployment command is `npm run deploy`.
+Pushing to `main` automatically builds and deploys the app to GitHub Pages using
+the workflow in `.github/workflows/deploy.yml`. In the repository settings,
+select **Settings > Pages > Build and deployment > Source > GitHub Actions**.
 
 ## Introduction
 
