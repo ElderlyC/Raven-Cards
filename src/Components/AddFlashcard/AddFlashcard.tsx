@@ -17,6 +17,7 @@ import { WordPair } from "../../types";
 import { useState, useEffect, useRef } from "react";
 import { Deck } from "../../App";
 import { jaReg, koReg } from "../../utilities";
+import type { ImageSearchResult } from "../../api";
 import GenerateImage from "./GenerateImage";
 import classes from "./AddFlashcard.module.css";
 import { pageContent } from "./AddFlashcardText";
@@ -59,7 +60,7 @@ const AddFlashcard: React.FC<AddCardProps> = ({
   const [input2, setInput2] = useState(pair.target);
   const [disableButton, setDisable] = useState(true);
   const [imageLink, setImage] = useState(image ? image[2] : "");
-  const [imgData, setImgData] = useState([
+  const [imgData, setImgData] = useState<ImageSearchResult[]>([
     { title: "", link: "", thumbnail: "" },
   ]);
   const kanji = hanja?.split(" ")[1];
@@ -437,6 +438,16 @@ const AddFlashcard: React.FC<AddCardProps> = ({
                       setImgData([...imgData]);
                     }}
                   />
+                )}
+                {item.sourceUrl && (
+                  <Link
+                    href={item.sourceUrl}
+                    target="_blank"
+                    rel="noopener"
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    {item.attribution || item.title}
+                  </Link>
                 )}
               </ImageListItem>
             ))}

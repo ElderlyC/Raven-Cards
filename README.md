@@ -13,19 +13,50 @@ npm install
 npm start
 ```
 
-For local definition lookup and image search, run the API proxy in a second
-terminal:
+The translation feature continues to use the existing Google Cloud service.
+Definitions and image search use the same service. To run those routes locally,
+install the function dependencies once:
 
 ```sh
+npm ci --prefix functions/google-translate
+```
+
+Set the Korean dictionary key in the same terminal where you will run the local
+function, then start it:
+
+```powershell
+$env:KRDICT_API_KEY="your-korean-dictionary-api-key"
 npm run server
 ```
 
-Translation uses the Google Cloud function. The definition and image requests
-use the local proxy at `http://localhost:3002`, which forwards them to the
-existing Cloud Function. Firebase deck import/export continues to use Firebase.
-The Google Cloud function source is kept in `functions/google-translate`.
+In another terminal, run `npm start`. The local function listens on
+`http://localhost:3002`. Korean definitions use the Korean Basic Dictionary
+API; Japanese definitions use Jisho (JMdict); English definitions use Free
+Dictionary API; image search uses Wikimedia Commons. The existing Google
+Translate POST route is preserved. Local Japanese definition lookups also use
+Google Cloud Translation, so authenticate the local Google Cloud SDK with
+`gcloud auth application-default login`; the deployed service uses its existing
+Cloud Run service account.
 
-Run the app tests with `npm test` and create a production build with `npm run build`.
+All deployed routes belong in the existing `google-translate` service in the
+`cloud-translate-518110` project. Keep the entry point as `translate` and set
+`KRDICT_API_KEY` as a server-side environment variable on that service. No
+second Google Cloud project or service is required. The deployed service
+requires the existing service account to have permission to use Cloud
+Translation.
+
+- `KRDICT_API_KEY` from the Korean Basic Dictionary Open API
+
+The Korean dictionary API key can be requested from the [Korean Basic Dictionary
+Open API page](https://krdict.korean.go.kr/eng/openApi/openApiRegister). Jisho's
+API is community-facing rather than an official service and may change or
+rate-limit requests. Image search uses the [Wikimedia Commons
+API](https://www.mediawiki.org/wiki/API:Imageinfo); its results include links to
+file pages and license/credit details.
+
+Run the app tests with `npm test`, the function tests with
+`npm --prefix functions/google-translate test`, and create a production build
+with `npm run build`.
 Pushing to `main` automatically builds and deploys the app to GitHub Pages using
 the workflow in `.github/workflows/deploy.yml`. In the repository settings,
 select **Settings > Pages > Build and deployment > Source > GitHub Actions**.
@@ -64,4 +95,4 @@ You can try it out here: https://elderlyc.github.io/meetup-app
 
 ## Special Thanks
 
-To Naver OpenAPI and Material UI for making this project possible, and all users for trying out my application!
+To Google Cloud Translate and Material UI for making this project possible, and all users for trying out my application!

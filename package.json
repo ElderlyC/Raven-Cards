@@ -12,8 +12,6 @@
     "@mui/icons-material": "^7.3.8",
     "@mui/material": "^7.3.8",
     "axios": "^1.13.2",
-    "cors": "^2.8.5",
-    "express": "^4.18.2",
     "gh-pages": "^6.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -22,7 +20,7 @@
   "scripts": {
     "start": "vite",
     "dev": "vite",
-    "server": "node T2.cjs",
+    "server": "npm --prefix functions/google-translate run start:local",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "test:watch": "vitest",

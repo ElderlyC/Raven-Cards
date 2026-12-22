@@ -93,9 +93,9 @@ function App() {
     setHanja("");
     setMeaning("");
     setExamples([{ translatedText: "", text: "" }]);
-    // if searchWord is 한글 (not hanja), translate to english, otherwise translate to korean
-    const updatedToLang = koReg.test(searchWord) ? "en" : "ko";
+    const isKorean = koReg.test(searchWord);
     const isJapanese = jaReg.test(searchWord);
+    const updatedToLang = isKorean ? "ko" : isJapanese ? "ja" : "en";
     try {
       const response = await defineWord<{
         meaning: string;

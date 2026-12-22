@@ -6,8 +6,14 @@
   "engines": {
     "node": ">=22"
   },
+  "scripts": {
+    "start": "functions-framework --target=translate",
+    "start:local": "functions-framework --target=translate --port=3002",
+    "test": "node --test"
+  },
   "dependencies": {
     "@google-cloud/functions-framework": "^5.0.5",
-    "@google-cloud/translate": "^10.4.2"
+    "@google-cloud/translate": "^10.4.2",
+    "fast-xml-parser": "^5.3.8"
   }
 }

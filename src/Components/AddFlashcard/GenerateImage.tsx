@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@mui/material";
-import { searchImages } from "../../api";
+import { searchImages, type ImageSearchResult } from "../../api";
 import { pageContent } from "./GenerateImageText";
 import SearchIcon from "@mui/icons-material/Search";
 
@@ -9,9 +9,7 @@ import SearchIcon from "@mui/icons-material/Search";
 type GenImageProps = {
   displayLang: string;
   word: string;
-  onItemList: (
-    arr: { title: string; link: string; thumbnail: string }[]
-  ) => void;
+  onItemList: (arr: ImageSearchResult[]) => void;
 };
 
 const GenerateImage = ({ displayLang, word, onItemList }: GenImageProps) => {
@@ -20,11 +18,7 @@ const GenerateImage = ({ displayLang, word, onItemList }: GenImageProps) => {
   const getImage = async () => {
     try {
       setLoading(true);
-      const response: {
-        data: { title: string; link: string; thumbnail: string }[];
-      } = await searchImages<{ title: string; link: string; thumbnail: string }[]>(
-        word,
-      );
+      const response = await searchImages<ImageSearchResult[]>(word);
       if (response.data.length === 0) {
         alert("Couldn't find any images.");
       } else {
