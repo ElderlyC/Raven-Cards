@@ -217,6 +217,25 @@ const translateText = async (source, target, text) => {
   return translation;
 };
 
+const fetchKoreanDictionaryPart = async (part, params) => {
+  const startedAt = Date.now();
+  try {
+    const response = await fetch(`${koreanDictionaryUrl}?${params}`, {
+      signal: AbortSignal.timeout(10000),
+    });
+    console.info(
+      `Korean dictionary ${part} request completed with status ${response.status} in ${Date.now() - startedAt}ms`,
+    );
+    return response;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown error";
+    console.error(
+      `Korean dictionary ${part} request failed after ${Date.now() - startedAt}ms: ${message}`,
+    );
+    throw error;
+  }
+};
+
 const getKoreanDefinition = async (word, targetLanguage) => {
   const baseParams = {
     key: requireEnv("KRDICT_API_KEY"),
@@ -232,12 +251,8 @@ const getKoreanDefinition = async (word, targetLanguage) => {
   const wordParams = new URLSearchParams({ ...baseParams, part: "word" });
   const examplesParams = new URLSearchParams({ ...baseParams, part: "exam" });
   const [wordResponse, examplesResponse] = await Promise.all([
-    fetch(`${koreanDictionaryUrl}?${wordParams}`, {
-      signal: AbortSignal.timeout(10000),
-    }),
-    fetch(`${koreanDictionaryUrl}?${examplesParams}`, {
-      signal: AbortSignal.timeout(10000),
-    }),
+    fetchKoreanDictionaryPart("word", wordParams),
+    fetchKoreanDictionaryPart("exam", examplesParams),
   ]);
   if (!wordResponse.ok || !examplesResponse.ok) {
     throw new ApiError(502, "Korean dictionary request failed.");
