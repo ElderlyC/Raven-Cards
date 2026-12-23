@@ -221,7 +221,7 @@ const fetchKoreanDictionaryPart = async (part, params) => {
   const startedAt = Date.now();
   try {
     const response = await fetch(`${koreanDictionaryUrl}?${params}`, {
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(30000),
     });
     console.info(
       `Korean dictionary ${part} request completed with status ${response.status} in ${Date.now() - startedAt}ms`,
@@ -229,8 +229,17 @@ const fetchKoreanDictionaryPart = async (part, params) => {
     return response;
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown error";
+    const cause = error instanceof Error ? error.cause : undefined;
+    const causeCode =
+      cause && typeof cause === "object" && "code" in cause
+        ? ` (${String(cause.code)})`
+        : "";
+    const causeMessage =
+      cause instanceof Error
+        ? `${cause.name}${causeCode}: ${cause.message}`
+        : "none";
     console.error(
-      `Korean dictionary ${part} request failed after ${Date.now() - startedAt}ms: ${message}`,
+      `Korean dictionary ${part} request failed after ${Date.now() - startedAt}ms: ${message}; cause: ${causeMessage}`,
     );
     throw error;
   }
@@ -269,7 +278,7 @@ const getJapaneseDefinition = async (word, targetLanguage) => {
   const response = await fetch(`${japaneseDictionaryUrl}?${params}`, {
     headers: {
       "User-Agent":
-        "RavenCards/1.0 (https://github.com/ElderlyC/Flashcard-Mini-Project)",
+        "RavenCards/1.0 (https://elderlyc.github.io/Raven-Cards/)",
     },
     signal: AbortSignal.timeout(10000),
   });
@@ -374,7 +383,7 @@ const searchImages = async (word) => {
   const response = await fetch(`${commonsApiUrl}?${params}`, {
     headers: {
       "User-Agent":
-        "RavenCards/1.0 (https://github.com/ElderlyC/Flashcard-Mini-Project)",
+        "RavenCards/1.0 (https://elderlyc.github.io/Raven-Cards/)",
     },
     signal: AbortSignal.timeout(10000),
   });
