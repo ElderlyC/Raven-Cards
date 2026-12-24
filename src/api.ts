@@ -10,7 +10,7 @@ export type ImageSearchResult = {
 };
 
 const googleTranslateFunctionUrl =
-  "https://australia-southeast1-cloud-translate-518110.cloudfunctions.net/google-translate";
+  "https://google-translate-azsdmmgthq-du.a.run.app";
 const localApi = axios.create({ baseURL: "http://localhost:3002" });
 
 export const requestTranslation = <T,>(
